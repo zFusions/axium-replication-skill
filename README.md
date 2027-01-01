@@ -120,25 +120,7 @@ Say what the model is for if you know it ("players open it to get their reward")
 
 Left alone, an AI looks at a picture for two seconds and starts building. The front looks right, the back is empty, the shadows are painted into the texture and nothing can move. The skill makes it answer questions first, in writing, and checks the answers.
 
-```mermaid
-flowchart TB
-  subgraph S1["1. Understand"]
-    direction LR
-    A[Picture] --> B[Look at it<br/>zone by zone] --> C[What is it?<br/>How does the real one work?<br/>Is its back known?] --> D[What is behind?<br/>How thick is it?]
-  end
-  subgraph S2["2. Build"]
-    direction LR
-    F[Camera, shapes,<br/>grey clay] --> G[Light, colour,<br/>texture]
-  end
-  subgraph S3["3. Check"]
-    direction LR
-    I[Compare,<br/>enlarged] --> J[Fresh eyes<br/>audit it]
-  end
-  S1 -->|Gate 1| S2
-  S2 -->|Gate 2| S3
-  S3 -->|still differs| S2
-  S3 -->|Gate 3| L[Rig, boards, zip]
-```
+![How it works. 1 Understand: what is it, how does it work, what is behind. 2 Build: shapes in grey clay, then light and texture. 3 Check: laid over the picture, audited with fresh eyes, built again if it still differs. 4 Deliver: separate parts, bones, boards, film and zip. A gate stands between each step.](docs/steps.jpg)
 
 - **It asks how the real thing works before cutting it.** A drill has a trigger that slides, a chuck that spins and a battery that comes off. That decides the parts and the bones.
 - **It thinks about what the picture hides.** For each volume: where does it go in, how is it closed, what would you see from behind?
