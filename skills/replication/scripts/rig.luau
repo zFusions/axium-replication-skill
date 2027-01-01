@@ -20,6 +20,10 @@ for _, d in ipairs(model:GetDescendants()) do
 	elseif d:IsA("BasePart") then part[(string.gsub(d.Name, "_Geo$", ""))] = d end
 end
 local skinned = bones > 0
+for name, p in pairs(PARTS) do      -- a part that only shines has no picture: the import drops its colour and leaves it grey
+	local me = part[name]
+	if me and p.glow and me:IsA("MeshPart") and me.TextureID == "" and not me:FindFirstChildWhichIsA("SurfaceAppearance") then me.Material = Enum.Material.Neon; me.Color = Color3.new(p.glow[1], p.glow[2], p.glow[3]) end
+end
 
 -- where each bone rests, whatever holds it
 local function rest(b)

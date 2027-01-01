@@ -157,10 +157,7 @@
    ],
    "soft": 0.2,
    "turn": {
-    "bend": [
-     -45,
-     24
-    ]
+    "bend": [-30, 12]
    },
    "toward": "up",
    "why": "elbow, folds one way"
@@ -295,12 +292,9 @@
     355,
     561
    ],
-   "soft": 0.2,
+   "soft": 0.5,
    "turn": {
-    "bend": [
-     0,
-     60
-    ]
+    "bend": [0, 50]
    },
    "toward": "back",
    "why": "knee, bare bone, folds backwards only"
@@ -341,7 +335,7 @@
      "side": -50,
      "front": 28
     },
-    "Elbow_Right": 15,
+    "Elbow_Right": 12,
     "Chest": {
      "up": -15
     },

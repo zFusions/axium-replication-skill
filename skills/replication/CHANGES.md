@@ -1,5 +1,13 @@
 # Changes
 
+## 1.0.5
+
+Found by importing a rigged model in Studio for the first time:
+
+- **Knees and elbows**: a short, wide piece of limb could fold the wrong way. Its direction now comes from the next joint.
+- **Shining parts** (eyes, lamps) arrived grey. `Rig.luau` gives them their colour back.
+- `rigged.glb` tried in Play, every joint at both ends.
+
 ## 1.0.0
 
 First public version. What it holds, and what each part was learned on:
@@ -14,4 +22,4 @@ First public version. What it holds, and what each part was learned on:
 
 The way of working (one short page, guides opened only when needed, tools beside them) started from the idea of a private skill called `replication`. None of its files is in here.
 
-Not tried yet: the Import 3D window of Studio, `rigged.glb` with its bones inside Studio, a phone.
+Not tried yet: a phone.
