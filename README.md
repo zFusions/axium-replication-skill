@@ -52,6 +52,8 @@ Each of these models was rebuilt from one free picture found online.
 
 ## Install
 
+**New to Claude?** Follow the [step by step guide](INSTALL.md). It takes you from nothing to your first model.
+
 **Claude Code**
 
 ```
