@@ -1,6 +1,22 @@
-# Axium Replication Skill
+<p align="center">
+  <img src="docs/banner.jpg" alt="Axium Replication Skill" width="100%">
+</p>
 
-**One picture in. The same thing in 3D out, ready for Roblox.**
+<h1 align="center">Axium Replication Skill</h1>
+
+<p align="center"><b>One picture in. The same thing in 3D out, ready for Roblox.</b></p>
+
+<p align="center">
+  <a href="#see-it">See it</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#your-computer">Your computer</a> ·
+  <a href="#use-it">Use it</a> ·
+  <a href="#how-it-makes-an-ai-think">How it makes an AI think</a> ·
+  <a href="#the-rules-that-decide-the-result">The rules</a> ·
+  <a href="#what-is-inside">What is inside</a> ·
+  <a href="#limits">Limits</a> ·
+  <a href="#license">License</a>
+</p>
 
 You show a picture: a game capture, a photo, a drawing. This skill makes your AI rebuild it as a real 3D model, with the same shapes, the same colours and the same light. The model comes in separate parts, with bones, under 20,000 triangles.
 
@@ -8,7 +24,6 @@ You show a picture: a game capture, a photo, a drawing. This skill makes your AI
 
 *Left: the picture. Middle: the model, in the same light. Right: the file you get, without any shadow painted on it.*
 
-[See it](#see-it) · [Install](#install) · [Your computer](#your-computer) · [Use it](#use-it) · [How it makes an AI think](#how-it-makes-an-ai-think) · [The rules](#the-rules-that-decide-the-result) · [What is inside](#what-is-inside) · [Limits](#limits) · [License](#license)
 
 ## What you get
 
