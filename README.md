@@ -121,19 +121,23 @@ Say what the model is for if you know it ("players open it to get their reward")
 Left alone, an AI looks at a picture for two seconds and starts building. The front looks right, the back is empty, the shadows are painted into the texture and nothing can move. The skill makes it answer questions first, in writing, and checks the answers.
 
 ```mermaid
-flowchart LR
-  A[Picture] --> B[Look at it<br/>zone by zone]
-  B --> C[What is it?<br/>How does the real one work?<br/>Is its back known?]
-  C --> D[What is behind?<br/>How thick is it?]
-  D --> E{{Gate 1}}
-  E --> F[Camera, shapes,<br/>grey clay]
-  F --> G[Light, colour,<br/>texture]
-  G --> H{{Gate 2}}
-  H --> I[Compare,<br/>enlarged]
-  I -->|still differs| F
-  I --> J[Fresh eyes<br/>audit it]
-  J --> K{{Gate 3}}
-  K --> L[Rig, boards, zip]
+flowchart TB
+  subgraph S1["1. Understand"]
+    direction LR
+    A[Picture] --> B[Look at it<br/>zone by zone] --> C[What is it?<br/>How does the real one work?<br/>Is its back known?] --> D[What is behind?<br/>How thick is it?]
+  end
+  subgraph S2["2. Build"]
+    direction LR
+    F[Camera, shapes,<br/>grey clay] --> G[Light, colour,<br/>texture]
+  end
+  subgraph S3["3. Check"]
+    direction LR
+    I[Compare,<br/>enlarged] --> J[Fresh eyes<br/>audit it]
+  end
+  S1 -->|Gate 1| S2
+  S2 -->|Gate 2| S3
+  S3 -->|still differs| S2
+  S3 -->|Gate 3| L[Rig, boards, zip]
 ```
 
 - **It asks how the real thing works before cutting it.** A drill has a trigger that slides, a chuck that spins and a battery that comes off. That decides the parts and the bones.
