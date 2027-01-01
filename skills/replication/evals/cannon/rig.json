@@ -1,0 +1,172 @@
+{
+ "what": "Ship cannon",
+ "works": "The barrel rocks up and down on its two trunnions, held in the cheeks by the iron caps. A wooden wedge under the breech sets the height: pulled back, the breech drops and the muzzle rises. The four wheels turn loose on two fixed axles. To aim left or right the crew levers the whole truck round. When it fires, the whole truck rolls back.",
+ "checked": "known: naval truck carriage; trunnions, caps and wedge are visible on the picture",
+ "front": [
+  1,
+  0,
+  0
+ ],
+ "on": {
+  "Ball_*": "Ground"
+ },
+ "split": {
+  "Wedge": {
+   "from": "Body",
+   "at": [
+    [
+     -3.2,
+     0,
+     1.95
+    ],
+    [
+     -4.6,
+     0,
+     1.76
+    ]
+   ]
+  }
+ },
+ "joints": {
+  "Root": {
+   "turn": {
+    "up": [
+     -30,
+     30
+    ]
+   },
+   "slide": {
+    "front": [
+     -2.5,
+     1
+    ]
+   },
+   "why": "the truck is levered round, and rolls back when it fires"
+  },
+  "Barrel": {
+   "at": [
+    0.2146,
+    0,
+    2.8649
+   ],
+   "turn": {
+    "side": [
+     -6,
+     12
+    ]
+   },
+   "plus": "muzzle down",
+   "why": "rocks on its two trunnions, under the iron caps",
+   "needs": {
+    "-": {
+     "Wedge": -1.7
+    }
+   }
+  },
+  "Wedge": {
+   "slide": {
+    "front": [
+     -1.7,
+     0
+    ]
+   },
+   "plus": "forward, breech up",
+   "leaves": "slides on the bed",
+   "why": "the wedge under the breech, pulled back to raise the muzzle"
+  },
+  "Wheel_FL": {
+   "spin": "auto",
+   "why": "turns loose on the end of its axle"
+  },
+  "Wheel_FR": {
+   "spin": "auto",
+   "why": "turns loose on the end of its axle"
+  },
+  "Wheel_RL": {
+   "spin": "auto",
+   "why": "turns loose on the end of its axle"
+  },
+  "Wheel_RR": {
+   "spin": "auto",
+   "why": "turns loose on the end of its axle"
+  },
+  "Chain_L": {
+   "chain": 3,
+   "links": true,
+   "turn": {
+    "side": [
+     -15,
+     15
+    ]
+   },
+   "why": "hangs from the hook of the cap, link by link"
+  },
+  "Chain_R": {
+   "chain": 3,
+   "links": true,
+   "turn": {
+    "side": [
+     -15,
+     15
+    ]
+   },
+   "why": "hangs from the hook of the cap, link by link"
+  }
+ },
+ "still": {
+  "Body": "the floor of the truck, carries everything",
+  "Cheek_*": "side planks, bolted",
+  "Cap_*": "iron straps that hold the trunnions",
+  "Axle_*": "beams fixed under the truck",
+  "Ball_*": "cannonballs on the deck, not part of the gun"
+ },
+ "inside": {
+  "Barrel": "the planks of the bed and the axles, already built"
+ },
+ "same_axis": {
+  "Axle_*": "wooden truck wheels turn loose on a fixed axle"
+ },
+ "moves": {
+  "Aim high": [
+   {
+    "Wedge": -1.7
+   },
+   {
+    "Wedge": -1.7,
+    "Barrel": -6
+   },
+   {
+    "Wedge": -1.7
+   }
+  ],
+  "Aim low": [
+   {
+    "Barrel": 12
+   }
+  ],
+  "Fire": [
+   {
+    "Root": {
+     "slide_front": -1.6
+    },
+    "Wheel_*": -131
+   },
+   {}
+  ],
+  "Aim aside": [
+   {
+    "Root": {
+     "up": 22
+    }
+   },
+   {
+    "Root": {
+     "up": -22
+    }
+   }
+  ]
+ },
+ "through": {
+  "Wedge>Body": "it lies in the rear beam as in a notch, looked at from three sides"
+ }
+}

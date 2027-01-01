@@ -1,0 +1,125 @@
+{
+ "sun": null,
+ "sky": [
+  1.1052,
+  1.1052,
+  1.1052
+ ],
+ "sky_strength": 0.1,
+ "floor": null,
+ "paper": [
+  0.552,
+  0.571,
+  0.604
+ ],
+ "view": {
+  "transform": "Standard",
+  "look": "None",
+  "exposure": 0,
+  "gamma": 1
+ },
+ "lights": [
+  {
+   "name": "Lamp_Left",
+   "type": "AREA",
+   "at": [
+    -26.07,
+    -21.81,
+    5.86
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "size": [
+    5,
+    8
+   ],
+   "energy": 2558.6,
+   "color": [
+    1,
+    0.8,
+    0.72
+   ]
+  },
+  {
+   "name": "Lamp_Low",
+   "type": "AREA",
+   "at": [
+    15.66,
+    -26.05,
+    -10.24
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "energy": 1255.5,
+   "color": [
+    1,
+    0.97,
+    0.8
+   ]
+  },
+  {
+   "name": "Lamp_Blue",
+   "type": "AREA",
+   "at": [
+    -13.73,
+    30.94,
+    8.21
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "size": [
+    6,
+    8
+   ],
+   "energy": 2622.76,
+   "color": [
+    0.62,
+    0.8,
+    1
+   ]
+  },
+  {
+   "name": "Lamp_Key",
+   "type": "AREA",
+   "at": [
+    11.75,
+    -21.56,
+    28.52
+   ],
+   "aim": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "size": [
+    6,
+    6
+   ],
+   "energy": 16433.3,
+   "color": [
+    0.8,
+    0.9,
+    1
+   ]
+  }
+ ],
+ "engine": "CYCLES",
+ "samples": 96,
+ "glow_only": [
+  "Globe"
+ ],
+ "light_layer": "lift/light.npz"
+}

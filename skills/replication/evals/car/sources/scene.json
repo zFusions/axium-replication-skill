@@ -1,0 +1,106 @@
+{
+ "sun": {
+  "azimuth": 151.0,
+  "elevation": 48.4,
+  "color": [
+   1,
+   0.94,
+   0.85
+  ],
+  "strength": 3.3,
+  "angle": 0.019,
+  "shadow": true
+ },
+ "sky": [
+  0.45,
+  0.55,
+  0.72
+ ],
+ "sky_strength": 0.8,
+ "sky_image": "env.hdr",
+ "sky_turn": 0,
+ "floor": {
+  "z": 0,
+  "tile": 1,
+  "origin": [
+   0,
+   0
+  ],
+  "colors": [
+   [
+    0.215,
+    0.215,
+    0.211
+   ]
+  ],
+  "size": 40,
+  "gain": {
+   "file": "floor_gain.npy",
+   "box": [
+    -16,
+    -5,
+    7,
+    7
+   ]
+  }
+ },
+ "setting": "setting/model.glb",
+ "engine": "CYCLES",
+ "samples": 64,
+ "view": {
+  "transform": "AgX",
+  "look": "None",
+  "exposure": 0,
+  "gamma": 1
+ },
+ "lights": [
+  {
+   "name": "Top",
+   "type": "AREA",
+   "at": [
+    1.6,
+    -0.1,
+    4.5
+   ],
+   "aim": [
+    1.6,
+    -0.1,
+    0
+   ],
+   "size": [
+    4.95,
+    1.2
+   ],
+   "energy": 315,
+   "color": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "Side",
+   "type": "AREA",
+   "at": [
+    -4.5,
+    -8.5,
+    2.2
+   ],
+   "aim": [
+    1,
+    -0.8,
+    0.7
+   ],
+   "size": [
+    5,
+    1.2
+   ],
+   "energy": 232,
+   "color": [
+    1,
+    1,
+    1
+   ]
+  }
+ ]
+}

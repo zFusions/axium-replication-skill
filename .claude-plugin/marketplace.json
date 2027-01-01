@@ -1,0 +1,8 @@
+{
+  "name": "axium",
+  "description": "Axium Replication Skill, by zFusions.",
+  "owner": { "name": "zFusions", "url": "https://github.com/zFusions" },
+  "plugins": [
+    { "name": "axium", "source": "./", "description": "One picture in, the same model in 3D out, ready for Roblox." }
+  ]
+}

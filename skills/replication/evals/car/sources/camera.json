@@ -1,0 +1,36 @@
+{
+ "size": [
+  1280,
+  860
+ ],
+ "focal_px": 1895.0,
+ "center": [
+  640.0,
+  430.0
+ ],
+ "R": [
+  [
+   0.7307582673720662,
+   0.682636326800278,
+   0.0
+  ],
+  [
+   0.0683893540010148,
+   -0.0732104106892896,
+   -0.9949689100801238
+  ],
+  [
+   -0.6792019220575718,
+   0.7270817568192244,
+   -0.1001841702763993
+  ]
+ ],
+ "eye": [
+  6.520799933333089,
+  -5.575344018762433,
+  1.4286
+ ],
+ "holdout_max_px": 1.2,
+ "holdout": "ribs of the wall left out of the fit, and the front corner of the cone base (1.2 px)",
+ "method": "six wall ribs at equal spacing, two rims, vertical edges; scale: ribs 2 m apart"
+}

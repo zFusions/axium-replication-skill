@@ -1,0 +1,651 @@
+{
+ "what": "Small British-style hatchback, to drive: doors, windows, bonnet, cabin",
+ "works": "The two front wheels turn left and right on their knuckles, and every wheel rolls on its hub: tyre, rim, cap and brake disc together. The brake calipers never roll: the front ones follow the steering, the rear ones stay on the axle. Each door swings on hinges at its front edge and takes its window, its handle and its mirror along. The bonnet lifts from its front edge, hinged under the windscreen. The boot lid is hinged at the bottom and drops down with its plate and handle. The wipers sweep the glass around their foot. Each window is held in its door and goes down inside it along its own arc, wound by the handle of the door panel. The front seats slide on their rails and their backs tip forward to let people in behind. The steering wheel turns about fourteen times more than the front wheels. The pedals hang from the bulkhead, the gear lever rocks in its boot, the handbrake pulls up.",
+ "checked": "photos of cabins of the same family of cars, commons.wikimedia.org, File:Morris_Mini_interior_1959.jpg, File:Mini_Interior_001.jpg, File:Innocenti_Mini_1001,_dashboard.jpg; steering knuckle and caliper, https://en.wikipedia.org/wiki/Steering_knuckle",
+ "front": [
+  1,
+  0,
+  0
+ ],
+ "on": {
+  "Wheel_FL_tyre": "Steer_FL",
+  "Wheel_FL_caliper": "Steer_FL",
+  "Wheel_FR_tyre": "Steer_FR",
+  "Wheel_FR_caliper": "Steer_FR",
+  "Wheel_RL_caliper": "Body",
+  "Wheel_RR_caliper": "Body",
+  "Glass_door_L": "Door_L",
+  "Glass_door_R": "Door_R",
+  "Mirror_arm_L": "Door_L",
+  "Mirror_arm_R": "Door_R",
+  "Floor": "Body",
+  "Well_*": "Body",
+  "Badge_rear": "Tailgate",
+  "Handle_rear": "Tailgate",
+  "Plate_rear": "Tailgate"
+ },
+ "joints": {
+  "Root": {
+   "turn": {
+    "up": [
+     -180,
+     180
+    ]
+   },
+   "slide": {
+    "front": [
+     -20,
+     20
+    ]
+   },
+   "why": "the whole car on the road"
+  },
+  "Steer_FL": {
+   "empty": true,
+   "on": "Body",
+   "at": [
+    2.46,
+    0.68,
+    0.32
+   ],
+   "turn": {
+    "up": [
+     -30,
+     30
+    ]
+   },
+   "why": "steering knuckle, the wheel rolls on it, the caliper is bolted to it"
+  },
+  "Steer_FR": {
+   "empty": true,
+   "on": "Body",
+   "at": [
+    2.42,
+    -0.74,
+    0.32
+   ],
+   "turn": {
+    "up": [
+     -30,
+     30
+    ]
+   },
+   "why": "steering knuckle, the wheel rolls on it, the caliper is bolted to it"
+  },
+  "Wheel_FL_tyre": {
+   "spin": "auto",
+   "why": "tyre, rim, cap and disc roll together on the hub"
+  },
+  "Wheel_FR_tyre": {
+   "spin": "auto",
+   "why": "tyre, rim, cap and disc roll together on the hub"
+  },
+  "Wheel_RL_tyre": {
+   "spin": "auto",
+   "why": "tyre, rim, cap and disc roll together on the hub"
+  },
+  "Wheel_RR_tyre": {
+   "spin": "auto",
+   "why": "tyre, rim, cap and disc roll together on the hub"
+  },
+  "Door_L": {
+   "at": [
+    1.86,
+    0.8,
+    0.6
+   ],
+   "turn": {
+    "up": [
+     -62,
+     0
+    ]
+   },
+   "plus": "closes",
+   "why": "hinges at its front edge, glass, handle and mirror follow"
+  },
+  "Door_R": {
+   "at": [
+    1.86,
+    -0.8,
+    0.6
+   ],
+   "turn": {
+    "up": [
+     0,
+     62
+    ]
+   },
+   "plus": "opens",
+   "why": "hinges at its front edge, glass, handle and mirror follow"
+  },
+  "Hood": {
+   "at": [
+    1.87,
+    0,
+    0.99
+   ],
+   "turn": {
+    "side": [
+     -50,
+     0
+    ]
+   },
+   "plus": "closes",
+   "why": "hinged under the windscreen"
+  },
+  "Wiper_L": {
+   "at": [
+    1.88,
+    0.12,
+    1.0
+   ],
+   "axis": [
+    0.62,
+    0,
+    0.78
+   ],
+   "turn": {
+    "around": [
+     -85,
+     0
+    ]
+   },
+   "why": "sweeps the glass around its foot"
+  },
+  "Wiper_R": {
+   "at": [
+    1.86,
+    -0.44,
+    1.0
+   ],
+   "axis": [
+    0.62,
+    0,
+    0.78
+   ],
+   "turn": {
+    "around": [
+     -85,
+     0
+    ]
+   },
+   "why": "sweeps the glass around its foot"
+  },
+  "Glass_door_L": {
+   "at": [
+    1.1,
+    -0.382,
+    0.862
+   ],
+   "turn": {
+    "front": [
+     -23,
+     0
+    ]
+   },
+   "plus": "closes",
+   "why": "the window goes down inside the door, along its own arc"
+  },
+  "Winder_L": {
+   "at": [
+    1.5,
+    0.655,
+    0.665
+   ],
+   "turn": {
+    "side": [
+     -720,
+     720
+    ]
+   },
+   "why": "winds the window: about two turns from top to bottom"
+  },
+  "Seat_L": {
+   "slide": {
+    "front": [
+     -0.04,
+     0.12
+    ]
+   },
+   "why": "rails on the floor"
+  },
+  "Seat_back_L": {
+   "at": [
+    0.735,
+    0.355,
+    0.49
+   ],
+   "turn": {
+    "side": [
+     -12,
+     38
+    ]
+   },
+   "plus": "tips forward to let people in behind",
+   "why": "hinged at the bottom of the back"
+  },
+  "Sun_visor_L": {
+   "at": [
+    1.245,
+    0.27,
+    1.38
+   ],
+   "turn": {
+    "side": [
+     -75,
+     0
+    ]
+   },
+   "why": "folds down over the windscreen"
+  },
+  "Glass_door_R": {
+   "at": [
+    1.1,
+    0.382,
+    0.862
+   ],
+   "turn": {
+    "front": [
+     0,
+     23
+    ]
+   },
+   "plus": "goes down",
+   "why": "the window goes down inside the door, along its own arc"
+  },
+  "Winder_R": {
+   "at": [
+    1.5,
+    -0.655,
+    0.665
+   ],
+   "turn": {
+    "side": [
+     -720,
+     720
+    ]
+   },
+   "why": "winds the window: about two turns from top to bottom"
+  },
+  "Seat_R": {
+   "slide": {
+    "front": [
+     -0.04,
+     0.12
+    ]
+   },
+   "why": "rails on the floor"
+  },
+  "Seat_back_R": {
+   "at": [
+    0.735,
+    -0.355,
+    0.49
+   ],
+   "turn": {
+    "side": [
+     -12,
+     38
+    ]
+   },
+   "plus": "tips forward to let people in behind",
+   "why": "hinged at the bottom of the back"
+  },
+  "Sun_visor_R": {
+   "at": [
+    1.245,
+    -0.27,
+    1.38
+   ],
+   "turn": {
+    "side": [
+     -75,
+     0
+    ]
+   },
+   "why": "folds down over the windscreen"
+  },
+  "Steering_wheel": {
+   "at": [
+    1.315,
+    0.355,
+    0.8
+   ],
+   "axis": [
+    -0.9,
+    0,
+    0.43
+   ],
+   "turn": {
+    "around": [
+     -400,
+     400
+    ]
+   },
+   "plus": "turns left",
+   "why": "on the column; fourteen degrees for one of the front wheels"
+  },
+  "Clock_needle": {
+   "at": [
+    1.557,
+    0,
+    0.87
+   ],
+   "axis": [
+    -0.97,
+    0,
+    0.24
+   ],
+   "turn": {
+    "around": [
+     -240,
+     0
+    ]
+   },
+   "why": "speed: the needle goes round the big dial"
+  },
+  "Rev_needle": {
+   "axis": [
+    -0.7043,
+    0,
+    0.6129
+   ],
+   "turn": {
+    "around": [
+     -240,
+     0
+    ]
+   },
+   "why": "engine speed"
+  },
+  "Pedal_clutch": {
+   "at": [
+    1.735,
+    0.45499999999999996,
+    0.665
+   ],
+   "turn": {
+    "side": [
+     -16,
+     0
+    ]
+   },
+   "why": "hangs from the bulkhead, the foot pushes it forward"
+  },
+  "Pedal_brake": {
+   "at": [
+    1.735,
+    0.355,
+    0.665
+   ],
+   "turn": {
+    "side": [
+     -16,
+     0
+    ]
+   },
+   "why": "hangs from the bulkhead, the foot pushes it forward"
+  },
+  "Pedal_throttle": {
+   "at": [
+    1.735,
+    0.255,
+    0.665
+   ],
+   "turn": {
+    "side": [
+     -16,
+     0
+    ]
+   },
+   "why": "hangs from the bulkhead, the foot pushes it forward"
+  },
+  "Gear_lever": {
+   "at": [
+    1.3,
+    0,
+    0.37
+   ],
+   "turn": {
+    "side": [
+     -12,
+     12
+    ],
+    "front": [
+     -10,
+     10
+    ]
+   },
+   "why": "rocks in its boot"
+  },
+  "Handbrake": {
+   "at": [
+    0.79,
+    0,
+    0.385
+   ],
+   "turn": {
+    "side": [
+     -28,
+     0
+    ]
+   },
+   "why": "pulls up on its ratchet"
+  },
+  "Fan": {
+   "spin": "auto",
+   "why": "blows through the radiator"
+  },
+  "Tailgate": {
+   "at": [
+    -0.565,
+    0,
+    0.56
+   ],
+   "turn": {
+    "side": [
+     -88,
+     0
+    ]
+   },
+   "plus": "closes",
+   "why": "boot lid of the classic small car: hinged at the bottom, it drops down like a tray, plate and handle on it"
+  }
+ },
+ "still": {
+  "Body*": "the shell",
+  "Cabin": "pillars, welded to the shell",
+  "Roof": "welded",
+  "Glass_*": "glued windows",
+  "Seal": "rubber, glued",
+  "Strip_*": "trim",
+  "Door_post_trim": "trim of the pillar",
+  "Cowl": "plastic under the windscreen",
+  "Bumper_front": "bolted",
+  "Lip_*": "bolted",
+  "Fog_*": "fixed lamps",
+  "Headlight*": "fixed lamps",
+  "Side_repeater_*": "fixed lamps",
+  "Tail_*": "fixed lamps",
+  "Grille_*": "fixed",
+  "Intake_*": "fixed",
+  "Plate*": "screwed",
+  "Sill_*": "part of the shell",
+  "Floor": "underside",
+  "Well_*": "inside of the wheel arches",
+  "Aerial": "fixed on the roof",
+  "Fuel_*": "opens by hand in the real one, too small to be used here",
+  "Badge": "stuck on the bonnet",
+  "Handle_*": "on the door",
+  "Mirror_*": "on the door",
+  "Wheel_*_rim": "bolted to the hub with the tyre",
+  "Wheel_*_cap": "on the rim",
+  "Wheel_*_disc": "on the hub, rolls",
+  "Wheel_*_caliper": "bolted to the knuckle, never rolls",
+  "Carpet": "floor",
+  "Bulkhead": "wall between the cabin and the engine",
+  "Side_box_*": "over the wheel arches",
+  "Parcel_shelf": "behind the seat",
+  "Headliner": "glued under the roof",
+  "Rear_mirror": "set once by hand",
+  "Rear_seat": "bolted",
+  "Belt*": "cloth, not simulated",
+  "Dash": "bolted",
+  "Clock": "in the dash",
+  "Switches": "too small to be used here",
+  "Vent_*": "in the dash",
+  "Glove_box": "closed, nothing built behind it",
+  "Steering_column": "fixed, the wheel turns on it",
+  "Rev_counter": "clamped on the column",
+  "Handbrake_base": "screwed to the floor",
+  "Pedal_box": "screwed to the bulkhead",
+  "Door_card_*": "screwed to the door",
+  "Door_rail_*": "top of the door, goes with it",
+  "Door_strip_*": "on the door",
+  "Door_frame_*": "sill and posts, part of the shell",
+  "Engine_bay": "part of the shell",
+  "Engine": "on its mounts",
+  "Air_filter": "on the engine",
+  "Radiator": "bolted",
+  "Battery": "in its tray",
+  "Washer_bottle": "in its bracket",
+  "Strut_top_*": "part of the shell",
+  "Splash_*": "wall of the wheel arch",
+  "Boot": "lining of the boot",
+  "Bumper_rear": "bolted",
+  "Reflector_*": "on the bumper",
+  "Rear_vent": "fixed",
+  "Exhaust": "hung under the floor",
+  "Badge_rear": "on the boot lid",
+  "Handle_rear": "on the boot lid"
+ },
+ "moves": {
+  "Drive": [
+   {
+    "Steering_wheel": 180,
+    "Steer_*": 13,
+    "Wheel_*": 200,
+    "Clock_needle": -150,
+    "Rev_needle": -170,
+    "Root": {
+     "up": 6,
+     "slide_front": 0.5
+    }
+   },
+   {
+    "Steering_wheel": -180,
+    "Steer_*": -13,
+    "Wheel_*": 420,
+    "Clock_needle": -90,
+    "Rev_needle": -110,
+    "Root": {
+     "up": -6,
+     "slide_front": 1
+    }
+   }
+  ],
+  "Turn left": [
+   {
+    "Steering_wheel": 400,
+    "Steer_*": 30
+   }
+  ],
+  "Doors open": [
+   {
+    "Door_L": -58,
+    "Door_R": 58
+   }
+  ],
+  "Windows down": [
+   {
+    "Glass_door_L": -22.5,
+    "Glass_door_R": 22.5,
+    "Winder_L": 690,
+    "Winder_R": 690
+   }
+  ],
+  "Get in the back": [
+   {
+    "Door_L": -58
+   },
+   {
+    "Door_L": -58,
+    "Seat_back_L": 36,
+    "Seat_L": 0.09
+   }
+  ],
+  "Bonnet and boot": [
+   {
+    "Hood": -48,
+    "Tailgate": -84,
+    "Fan": 720
+   }
+  ]
+ },
+ "through": {
+  "Glass_door_*>Door_*": "it goes down inside the door, in the slot",
+  "Glass_door_*>Winder_*": "the winder is in front of the glass",
+  "Wheel_*_disc>Wheel_*_caliper": "the disc runs in the slot of the caliper, as in the real one"
+ },
+ "inside": {
+  "Door_L": [
+   "Seat_L",
+   "Dash",
+   "Steering_wheel",
+   "Carpet"
+  ],
+  "Door_R": [
+   "Seat_R",
+   "Dash",
+   "Carpet"
+  ],
+  "Hood": [
+   "Engine",
+   "Radiator",
+   "Battery",
+   "Engine_bay"
+  ],
+  "Glass_door_*": [
+   "Seat_*"
+  ],
+  "Tailgate": [
+   "Boot"
+  ]
+ },
+ "same_axis": {
+  "Engine": "it sits behind the fan, its own turning parts are inside the block"
+ },
+ "simple": [
+  "Seat_*",
+  "Rear_seat",
+  "Dash",
+  "Steering_*",
+  "Clock*",
+  "Rev_*",
+  "Gear_lever",
+  "Handbrake*",
+  "Pedal_*",
+  "Carpet",
+  "Boot",
+  "Engine*",
+  "Radiator",
+  "Battery",
+  "Fan",
+  "Air_filter",
+  "Bulkhead",
+  "Door_card_*",
+  "Door_rail_*",
+  "Winder_*",
+  "Headliner",
+  "Sun_visor_*",
+  "Glove_box",
+  "Parcel_shelf",
+  "Belt_*",
+  "Rear_mirror",
+  "Switches",
+  "Cabin",
+  "Side_box_*",
+  "Strut_top_*",
+  "Washer_bottle"
+ ]
+}

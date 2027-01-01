@@ -1,0 +1,454 @@
+{
+ "what": "Skeleton warrior",
+ "works": "A short two-legged creature built like a man: the hips carry the legs and the waist, the chest carries both arms and the neck, the skull carries the helmet and the jaw. The jaw opens on a hinge under the ears. Elbows and knees only fold one way. The gauntlet turns at the wrist and holds the axe; the shield is strapped to the forearm. Bare bones and iron are stiff, only the tunic and the trousers bend softly.",
+ "checked": "known: human skeleton, https://en.wikipedia.org/wiki/Range_of_motion",
+ "front": [
+  0.12,
+  -1,
+  0
+ ],
+ "joints": {
+  "Root": {
+   "turn": {
+    "up": [
+     -180,
+     180
+    ]
+   },
+   "slide": {
+    "up": [
+     -0.4,
+     0.8
+    ]
+   },
+   "why": "the whole body, to walk, jump or crouch"
+  },
+  "Hips": {
+   "in": "Tunic",
+   "base": true,
+   "at": [
+    0.18,
+    -0.05,
+    -1.75
+   ],
+   "turn": {
+    "side": [
+     -20,
+     25
+    ],
+    "front": [
+     -15,
+     15
+    ],
+    "up": [
+     -20,
+     20
+    ]
+   },
+   "why": "pelvis, carries the legs and the waist"
+  },
+  "Chest": {
+   "in": "Tunic",
+   "on": "Hips",
+   "at": [
+    0.18,
+    -0.05,
+    -1.35
+   ],
+   "soft": 0.35,
+   "turn": {
+    "side": [
+     -15,
+     20
+    ],
+    "front": [
+     -12,
+     12
+    ],
+    "up": [
+     -20,
+     20
+    ]
+   },
+   "why": "waist: the chest turns over the hips"
+  },
+  "Skull": {
+   "at": [
+    0.25,
+    0.0,
+    -0.15
+   ],
+   "turn": {
+    "up": [
+     -40,
+     11
+    ],
+    "side": [
+     -14,
+     8
+    ],
+    "front": [
+     -12,
+     12
+    ]
+   },
+   "why": "top of the neck, the helmet follows"
+  },
+  "Jaw": {
+   "at": [
+    0.25,
+    -0.45,
+    0.42
+   ],
+   "turn": {
+    "side": [
+     0,
+     11
+    ]
+   },
+   "plus": "mouth opens",
+   "why": "hinge of the jaw, under the ears"
+  },
+  "Horn_Cloth": {
+   "at": [
+    1.77,
+    0.27,
+    2.15
+   ],
+   "turn": {
+    "side": [
+     -20,
+     18
+    ],
+    "front": [
+     -18,
+     20
+    ]
+   },
+   "why": "rag tied to the horn, it swings"
+  },
+  "Arm_Right_Bone": {
+   "at": [
+    -0.42,
+    -0.05,
+    -0.66
+   ],
+   "turn": {
+    "side": [
+     -60,
+     40
+    ],
+    "front": [
+     -10,
+     36
+    ],
+    "up": [
+     -30,
+     30
+    ]
+   },
+   "why": "shoulder, a ball"
+  },
+  "Elbow_Right": {
+   "in": "Arm_Right_Bone",
+   "at": [
+    230,
+    410
+   ],
+   "soft": 0.2,
+   "turn": {
+    "bend": [
+     -45,
+     24
+    ]
+   },
+   "toward": "up",
+   "why": "elbow, folds one way"
+  },
+  "Gauntlet": {
+   "turn": {
+    "side": [
+     -35,
+     35
+    ],
+    "front": [
+     -10,
+     28
+    ],
+    "twist": [
+     -22,
+     60
+    ]
+   },
+   "why": "wrist, the axe follows"
+  },
+  "Arm_Left": {
+   "at": [
+    0.72,
+    -0.1,
+    -0.9
+   ],
+   "turn": {
+    "side": [
+     -3,
+     30
+    ],
+    "front": [
+     -35,
+     10
+    ],
+    "up": [
+     -11,
+     30
+    ]
+   },
+   "why": "shoulder, a ball"
+  },
+  "Elbow_Left": {
+   "in": "Arm_Left",
+   "at": [
+    388,
+    455
+   ],
+   "soft": 0.2,
+   "turn": {
+    "bend": [
+     -15,
+     3
+    ]
+   },
+   "toward": "up",
+   "why": "elbow, the shield is strapped to the forearm"
+  },
+  "Leg_Right": {
+   "at": [
+    -0.3,
+    -0.05,
+    -1.95
+   ],
+   "turn": {
+    "side": [
+     -50,
+     35
+    ],
+    "front": [
+     -10,
+     20
+    ],
+    "twist": [
+     -20,
+     20
+    ]
+   },
+   "why": "hip, a ball"
+  },
+  "Knee_Right": {
+   "in": "Leg_Right",
+   "at": [
+    265,
+    548
+   ],
+   "soft": 0.5,
+   "turn": {
+    "bend": [
+     0,
+     60
+    ]
+   },
+   "toward": "back",
+   "why": "knee, folds backwards only"
+  },
+  "Boot_Right": {
+   "turn": {
+    "side": [
+     -25,
+     25
+    ]
+   },
+   "why": "ankle"
+  },
+  "Leg_Left_Bone": {
+   "at": [
+    0.69,
+    -0.15,
+    -2.0
+   ],
+   "turn": {
+    "side": [
+     -50,
+     35
+    ],
+    "front": [
+     -20,
+     10
+    ],
+    "twist": [
+     -20,
+     20
+    ]
+   },
+   "why": "hip, a ball"
+  },
+  "Knee_Left": {
+   "in": "Leg_Left_Bone",
+   "at": [
+    355,
+    561
+   ],
+   "soft": 0.2,
+   "turn": {
+    "bend": [
+     0,
+     60
+    ]
+   },
+   "toward": "back",
+   "why": "knee, bare bone, folds backwards only"
+  },
+  "Boot_Left": {
+   "turn": {
+    "side": [
+     -25,
+     25
+    ]
+   },
+   "why": "ankle"
+  }
+ },
+ "still": {
+  "Helmet_*": "one iron helmet, sits on the skull",
+  "Fx_Eyes": "flames in the sockets, they follow the skull",
+  "Axe_Handle": "held in the fist",
+  "Shield_Rim": "strapped to the forearm",
+  "Belt": "tied round the hips",
+  "Scarf": "lies on the chest"
+ },
+ "through": {
+  "Skull>Scarf": "cloth",
+  "Jaw>Scarf": "cloth",
+  "Helmet_*>Scarf": "cloth",
+  "Arm_*>Tunic": "the shoulder is inside the tunic, cloth",
+  "Arm_*>Scarf": "cloth",
+  "Leg_*>Tunic": "the hip is inside the tunic, cloth",
+  "Boot_*>Leg_Right": "the trouser is tucked in the boot",
+  "Boot_Left>Leg_Left_Bone": "the shin goes down inside the boot",
+  "Leg_*>Belt": "cloth: the trouser goes up under the belt"
+ },
+ "moves": {
+  "Strike": [
+   {
+    "Arm_Right_Bone": {
+     "side": -50,
+     "front": 28
+    },
+    "Elbow_Right": 15,
+    "Chest": {
+     "up": -15
+    },
+    "Skull": {
+     "up": 8
+    }
+   },
+   {
+    "Arm_Right_Bone": {
+     "side": 30,
+     "front": 13
+    },
+    "Elbow_Right": 0,
+    "Chest": {
+     "up": 15,
+     "side": 10
+    },
+    "Gauntlet": {
+     "side": 25
+    }
+   }
+  ],
+  "Step": [
+   {
+    "Leg_Right": {
+     "side": -35
+    },
+    "Knee_Right": 35,
+    "Leg_Left_Bone": {
+     "side": 20
+    },
+    "Boot_Left": 15,
+    "Arm_Right_Bone": {
+     "side": 15,
+     "front": 10
+    },
+    "Arm_Left": {
+     "side": 0,
+     "up": 10
+    }
+   },
+   {
+    "Leg_Right": {
+     "side": 20
+    },
+    "Boot_Right": 15,
+    "Leg_Left_Bone": {
+     "side": -35
+    },
+    "Knee_Left": 35,
+    "Arm_Right_Bone": {
+     "side": -25,
+     "front": 15
+    },
+    "Arm_Left": {
+     "side": 8
+    }
+   }
+  ],
+  "Roar": [
+   {
+    "Jaw": 11,
+    "Skull": {
+     "side": -12
+    },
+    "Chest": {
+     "side": -10
+    },
+    "Arm_Right_Bone": {
+     "front": 34
+    },
+    "Arm_Left": {
+     "front": -25
+    }
+   }
+  ],
+  "Guard": [
+   {
+    "Arm_Left": {
+     "up": 20,
+     "side": 10,
+     "front": -10
+    },
+    "Skull": {
+     "side": -5
+    },
+    "Hips": {
+     "side": 10
+    },
+    "Leg_Right": {
+     "side": -22
+    },
+    "Knee_Right": 30,
+    "Leg_Left_Bone": {
+     "side": -22
+    },
+    "Knee_Left": 30,
+    "Boot_Right": -10,
+    "Boot_Left": -10,
+    "Root": {
+     "up": 12
+    },
+    "Arm_Right_Bone": {
+     "front": 15
+    }
+   }
+  ]
+ },
+ "swap_sides": true
+}

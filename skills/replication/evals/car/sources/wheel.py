@@ -1,0 +1,45 @@
+"""One wheel, built at its final weight. Sizes in metres, read from the picture by fit_look.py. Used by model.py and by the fit."""
+import math, numpy as np
+import kit
+from kit import add, skin, turned
+from surf import grid
+SIZES = dict(
+    axis=(0., .002, -.02, .02), steer=(-15.45, .4, -19, -12), W=(.182, .002, .165, .20), R=(.3155, .001, .310, .321), bulge=(.007, .0015, 0, .014), rb=(.272, .004, .245, .295), fx=(.040, .004, .012, .065), ra=(.270, .004, .25, .30), pw=(2.2, .15, 1.6, 3.2),
+    cg=(.0307, .001, .024, .037), cw=(.0022, .0004, .0010, .005), cd=(.006, .001, .002, .010), gap=(.0145, .001, .006, .024), sw=(.52, .04, .25, .75), sd=(.0075, .001, .003, .014), tilt=(.45, .06, .1, 1.), ramp=(.012, .002, .001, .035), draft=(.05, .015, .01, .14), phase=(.5, .06, -1, 2), tb=(.0195, .001, .012, .03), tr=(.0145, .001, .006, .03), twarm=(0., .02, -.15, .15),
+    lipx=(.002, .001, -.006, .010), lipr=(.2185, .0006, .214, .222), dx=(.048, .003, .02, .085), dr=(.196, .0015, .175, .212), dbow=(0., .0015, -.010, .010), ir=(.190, .0015, .170, .206), ix=(.140, .008, .08, .17),
+    sx0=(.022, .002, .005, .05), sx1=(.020, .002, .002, .05), sh0=(.0122, .0007, .008, .018), sh1=(.0145, .0007, .009, .022), sr=(.200, .002, .185, .212), sthk=(.026, .003, .01, .045), spin=(.03, .02, -.5, .6), bev=(.72, .05, .4, .95),
+    hr=(.054, .001, .046, .062), hx=(.006, .0015, -.006, .022), hbow=(.004, .001, 0, .012), hs=(.0335, .0008, .026, .040), cr=(.0285, .0008, .022, .034), cx=(.004, .0015, -.006, .014), cdome=(.007, .001, .002, .016), lugr=(.0445, .001, .038, .05), lugp=(.3, .06, -.5, 1.2), lugs=(.0055, .0004, .003, .008), lugh=(.006, .0008, .002, .012),
+    cal=(28., 2., 5, 60), cspan=(22., 2., 10, 40), cr0=(.112, .004, .08, .15), cr1=(.172, .004, .14, .188), calx=(.080, .004, .05, .12), discr=(.152, .004, .11, .185), discx=(.100, .005, .06, .15),
+    pa=(0., .01, -.2, .2), pq=(0., .0008, -.010, .010), bd=(.004, .0008, .001, .012), sm=(.0133, .0007, .008, .02), gapc=(.004, .0008, .0, .010), rt_=(.40, .03, .1, .9), tt=(.35, .04, .02, .9), lr=(.0035, .0004, .001, .008),
+    ra_=(.21, .02, .08, .45), rb_=(.24, .02, .08, .5), ab=(.80, .03, .5, 1.), bb=(.80, .03, .5, 1.), db=(.40, .04, .05, .8))
+T, TREAD = 60, .42      # blocks round the tyre; width of the picture: place along the axle minus radius, see around= in kit.py
+def tread(P, out="tex/tread", w=512, h=2048):
+    """Picture of the tread, once round the tyre: slots of the shoulders and ring grooves, darker, rougher, sunk in the normal map."""
+    import os; from PIL import Image; W, R = P["W"] / 2, P["R"]; u = ((np.arange(w) + .5) / w - 1) * TREAD; v = (np.arange(h)[::-1] + .5) / h; l = u + R; xe = P["cg"] + P["gap"]; soft = lambda d, s: np.clip(.5 - d / s, 0, 1)
+    a = np.abs(((-v * T - P["phase"]) + .5) % 1 - .5); slot = soft(a - P["sw"] / 2, .10)[:, None] * soft(xe - np.abs(l), .004)[None]; ring = soft(np.abs(np.abs(l) - P["cg"]) - P["cw"], .002)[None]; z = np.maximum(slot, ring); base = np.array([P["tr"] * (1 + P["twarm"]), P["tr"], P["tr"] * (1 - P["twarm"])]); c = base * (1 - .72 * z[..., None]); s = np.where(c <= .0031308, c * 12.92, 1.055 * c ** (1 / 2.4) - .055)
+    gx = np.gradient(-z, axis=1) * 1.6; gy = np.gradient(-z, axis=0) * 1.6; n = np.stack([-gx, gy, np.ones_like(z)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True); orm = np.stack([np.ones_like(z), .8 + .15 * z, np.zeros_like(z)], -1); os.makedirs(os.path.dirname(out), exist_ok=True); [Image.fromarray((np.clip(q, 0, 1) * 255 + .5).astype("u1")).save(f"{out}_{k}.png") for k, q in (("col", s), ("orm", orm), ("nor", n * .5 + .5))]
+def wheel(name, centre, turn, left, P, spin=None, caliper=None, parent="Body", sides=None):
+    a = math.radians(turn); ax = np.array([math.sin(a), -math.cos(a), 0]) * (-1 if left else 1); W = P["W"]; w = W / 2; c = np.asarray(centre, float) + ax * (P["axis"] - w); s = np.cross(ax, [0, 0, 1.]); u = np.array([0, 0, 1.])
+    to = lambda Q: c + Q[..., :1] * ax + Q[..., 1:2] * s + Q[..., 2:3] * u; R = P["R"]; RB = P["lipr"]; spin = P["spin"] if spin is None else spin; caliper = P["cal"] if caliper is None else caliper
+    # tyre: half section from the rim to the middle, (x, radius)
+    # the blocks of the tread are 3 pixels wide: drawn in tex/tread by tread(), never cut in the mesh (they alone cost 15,600 triangles a wheel)
+    ra = max(P["ra"], P["rb"] + .004); fx = P["fx"]; H = [(w - .012, RB - .003), (w - .001, RB + .002), (w + P["bulge"], P["rb"])]
+    for t in np.radians([30, 58, 90]): H.append((w + P["bulge"] - (fx + P["bulge"]) * (1 - np.cos(t) ** (2 / P["pw"])), ra + (R - .002 - ra) * np.sin(t) ** (2 / P["pw"])))
+    H = H + [(-x, r) for x, r in H[::-1]]; near = lambda r: sides or kit.sides_for(c, r); m = near(R); th = 2 * np.pi * np.arange(m) / m; Q = [np.stack([np.full(m, x), r * np.cos(th), r * np.sin(th)], 1) for x, r in H]; kit.MATERIALS.setdefault(name + "_tread", dict(kit.MATERIALS["tread"], tex="tex/tread", tile=(TREAD, 1), around=(c, ax)))
+    v, f = grid(np.array(Q + Q[:1])); k_ = len(H); add(name + "_tyre", to(v), f, np.repeat([name + "_tread" if 2 <= i < k_ - 3 else "tyre" for i in range(k_)], m).tolist() * 2, None, parent=parent, joint=c, soft=40)
+    # rim: lip, wide satin dish, dark tube behind
+    o = w + P["lipx"]; n = near(RB); dx, dr = P["dx"], P["dr"]; pr = [(o - .014, RB - .003), (o - .001, RB + .0015), (o + .0025, RB - .0005), (o + .001, RB - P["lr"])] + [(o - .002 - (dx - .002) * t, RB - .003 - P["lr"] + (dr - RB + .003 + P["lr"]) * t + P["dbow"] * 4 * t * (1 - t)) for t in np.linspace(0, 1, 3)] + [(o - dx - .004, P["ir"]), (o - P["ix"], P["ir"]), (o - P["ix"], P["ir"] + .006), (o - dx, RB - .003)]
+    t_ = 2 * np.pi * np.arange(n) / n; v, f = grid(np.array([np.stack([np.full(n, x_), r_ * np.cos(t_), r_ * np.sin(t_)], 1) for x_, r_ in pr + pr[:1]])); add(name + "_rim", to(v), f, np.repeat(["tube" if 6 < q_ < 10 else "barrel" for q_ in range(len(pr))], n).tolist() * 2, None, parent=name + "_tyre", joint=c, soft=35)
+    for i in range(10):
+        o_ = 1 if i % 2 else -1; t = 2 * np.pi * (i + spin + o_ * P["pa"]) / 10; d, e_ = np.array([0, math.cos(t), math.sin(t)]), np.array([0, -math.sin(t), math.cos(t)]); S = []
+        for z in ((0, 1) if sides else (0, .5, 1)): r_ = .040 + (P["sr"] - .040) * z; h_ = P["sh0"] * (1 - z) * (1 - 2 * z) + 4 * P["sm"] * z * (1 - z) + P["sh1"] * z * (2 * z - 1); x_ = o - P["sx0"] + (P["sx0"] - P["sx1"]) * z; S.append(np.array([d * r_ + e_ * (a_ * h_ + o_ * P["pq"]) + np.array([x_ + b_, 0, 0]) for a_, b_ in ((-1, -P["sthk"]), (-1, -P["bd"]), (-P["bev"], 0), (P["bev"], 0), (1, -P["bd"]), (1, -P["sthk"]))]))
+        v, f, m_, g_ = skin(S, "alloy"); add(name + "_rim", to(v), f, m_, g_)
+    tr = lambda pr, mat, r_: turned(c, ax, pr, mat, max(6, near(r_))); hx = o - .013 + P["hx"]; hr, hs, b = P["hr"], P["hs"], P["hbow"]
+    add(name + "_rim", *tr([(o - .10, 0), (o - .10, hr), (hx - b - .004, hr), (hx - b, hr - .0025)] + [(hx - b * t * t, hs + (hr - .0025 - hs) * t) for t in (.5, 0)] + [(hx - .016, hs - .0005), (hx - .016, 0)], "alloy", hr))
+    for i in range(0 if sides else 5): t = 2 * np.pi * (i + P["lugp"]) / 5; p = c + ax * (hx - b * .4) + (s * math.cos(t) + u * math.sin(t)) * P["lugr"]; add(name + "_rim", *turned(p, ax, [(-.004, 0), (-.004, P["lugs"]), (P["lugh"] * .55, P["lugs"]), (P["lugh"] * .9, P["lugs"] * .62), (P["lugh"], 0)], "chrome", 6))
+    x_ = hx + P["cx"]; cr = min(P["cr"], hs - .001); add(name + "_cap", *tr([(x_ - .02, 0), (x_ - .02, cr), (x_ - .001, cr)] + [(x_ + P["cdome"] * math.sin(t), cr * math.cos(t)) for t in np.radians([20, 50])] + [(x_ + P["cdome"], 0)], "chrome", cr), parent=name + "_rim", joint=c, soft=60)
+    X = P["discx"]; add(name + "_disc", *tr([(o - X - .02, 0), (o - X - .02, P["discr"]), (o - X, P["discr"]), (o - X, .07), (o - X + .02, .065), (o - X + .02, 0)], "disc", P["discr"]), parent=name + "_rim", joint=c)
+    add(name + "_disc", *tr([(o - P["ix"] + .004, 0), (o - P["ix"] + .004, P["ir"] - .0015), (o - P["ix"] + .008, P["ir"] - .0015), (o - P["ix"] + .008, 0)], "backing", P["ir"]))      # nothing shines through the wheel
+    q_ = np.radians(caliper + np.linspace(-P["cspan"], P["cspan"], 5)); q_ = np.pi - q_ if left else q_; X, r0, r1 = P["calx"], P["cr0"], max(P["cr1"], P["cr0"] + .02); pr = [(o - X - .045, r0), (o - X - .045, r1), (o - X - .004, r1), (o - X, r1 - .006), (o - X, r0 + .006), (o - X - .004, r0)]; v, f, m_, g_ = skin([np.array([to(np.array([x_, r_ * math.cos(t), r_ * math.sin(t)])) for x_, r_ in pr]) for t in q_], "red"); add(name + "_caliper", v, f, m_, g_, parent=name + "_disc", soft=30)
+def materials(P):
+    k = P["twarm"]; c = lambda b: (b * (1 + k), b, b * (1 - k)); return dict(tyre={"Base Color": c(P["tb"])}, tread={"Base Color": c(P["tr"])}, alloy={"Roughness": P["ra_"], "Base Color": [P["ab"] * v for v in (.985, 1, 1.03)]}, barrel={"Roughness": P["rb_"], "Base Color": [P["bb"] * v for v in (.985, 1, 1.03)]}, tube={"Roughness": P["rt_"], "Base Color": [P["tt"] * v for v in (1, 1, 1)]}, disc={"Base Color": [P["db"] * v for v in (1.05, 1, .98)]})

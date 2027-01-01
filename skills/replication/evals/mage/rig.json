@@ -1,0 +1,498 @@
+{
+ "what": "Toy magician",
+ "works": "A small person in a coat, arms out. The hips carry the legs and the waist, the chest carries the arms, the neck and the cape, the head carries the hat. The hat is only laid on the hair, so it comes off. Elbows fold forwards, knees fold backwards. The cape hangs from the shoulders, the tip of the hat flops: only cloth bends all along.",
+ "checked": "known: human joints; felt hat with a stiff brim and a soft cone",
+ "front": [
+  0,
+  -1,
+  0
+ ],
+ "on": {
+  "Head": "Torso",
+  "Hat": "Head",
+  "Hair": "Head"
+ },
+ "joints": {
+  "Root": {
+   "turn": {
+    "up": [
+     -180,
+     180
+    ]
+   },
+   "slide": {
+    "up": [
+     -0.35,
+     1
+    ]
+   },
+   "why": "the whole body, to walk, jump or float"
+  },
+  "Hips": {
+   "in": "Torso",
+   "base": true,
+   "at": [
+    0,
+    -0.02,
+    1.3
+   ],
+   "turn": {
+    "side": [
+     -12,
+     15
+    ],
+    "front": [
+     -10,
+     10
+    ],
+    "up": [
+     -20,
+     20
+    ]
+   },
+   "why": "pelvis, under the belt: carries the legs, the skirt of the coat and the waist"
+  },
+  "Chest": {
+   "in": "Torso",
+   "on": "Hips",
+   "at": [
+    0,
+    -0.02,
+    1.86
+   ],
+   "soft": 0.5,
+   "turn": {
+    "side": [
+     -10,
+     18
+    ],
+    "front": [
+     -10,
+     10
+    ],
+    "up": [
+     -25,
+     25
+    ]
+   },
+   "why": "waist, just above the belt, cloth over flesh"
+  },
+  "Head": {
+   "at": [
+    0,
+    0,
+    2.73
+   ],
+   "turn": {
+    "up": [
+     -30,
+     30
+    ],
+    "side": [
+     -10,
+     10
+    ],
+    "front": [
+     -8,
+     8
+    ]
+   },
+   "why": "neck; the brim is wide, the waist turns for the rest"
+  },
+  "Hat": {
+   "slide": {
+    "up": [
+     0,
+     1.7
+    ]
+   },
+   "leaves": "it comes off in the hand",
+   "why": "it only sits on the hair: one lifts it"
+  },
+  "Hat_tip": {
+   "in": "Hat",
+   "at": [
+    0,
+    0.31,
+    5.4
+   ],
+   "soft": 1,
+   "turn": {
+    "side": [
+     -25,
+     18
+    ],
+    "front": [
+     -22,
+     22
+    ]
+   },
+   "why": "the cone is felt, only its tip is free: it flops when she stops"
+  },
+  "Cape": {
+   "chain": 3,
+   "soft": 1,
+   "turn": {
+    "side": [
+     -4,
+     18
+    ],
+    "front": [
+     -8,
+     8
+    ]
+   },
+   "plus": "lifts behind",
+   "why": "cloth, hangs from the shoulders"
+  },
+  "Arm_R": {
+   "at": [
+    -0.68,
+    -0.1,
+    2.49
+   ],
+   "turn": {
+    "up": [
+     -25,
+     75
+    ],
+    "front": [
+     -20,
+     60
+    ],
+    "twist": [
+     -70,
+     70
+    ]
+   },
+   "why": "shoulder, a ball"
+  },
+  "Elbow_R": {
+   "in": "Arm_R",
+   "at": [
+    -1.12,
+    -0.12,
+    2.49
+   ],
+   "soft": 0.7,
+   "turn": {
+    "bend": [
+     0,
+     90
+    ]
+   },
+   "toward": "front",
+   "why": "elbow, folds one way; a sleeve of cloth, so a long soft bend"
+  },
+  "Hand_R": {
+   "turn": {
+    "up": [
+     -20,
+     20
+    ],
+    "front": [
+     -30,
+     30
+    ],
+    "twist": [
+     -60,
+     60
+    ]
+   },
+   "why": "wrist, inside the grey cuff"
+  },
+  "Leg_R": {
+   "at": [
+    -0.385,
+    -0.08,
+    1.02
+   ],
+   "turn": {
+    "side": [
+     -45,
+     30
+    ],
+    "front": [
+     -6,
+     12
+    ],
+    "twist": [
+     -15,
+     15
+    ]
+   },
+   "why": "hip, a ball, under the coat"
+  },
+  "Boot_R": {
+   "turn": {
+    "bend": [
+     0,
+     45
+    ]
+   },
+   "toward": "back",
+   "why": "knee: the boot goes up to it, folds backwards only"
+  },
+  "Foot_R": {
+   "in": "Boot_R",
+   "at": [
+    -0.385,
+    -0.05,
+    0.36
+   ],
+   "soft": 0.4,
+   "turn": {
+    "side": [
+     -20,
+     25
+    ]
+   },
+   "why": "ankle, where the leather folds"
+  },
+  "Arm_L": {
+   "at": [
+    0.68,
+    -0.1,
+    2.49
+   ],
+   "turn": {
+    "up": [
+     -75,
+     25
+    ],
+    "front": [
+     -60,
+     20
+    ],
+    "twist": [
+     -70,
+     70
+    ]
+   },
+   "why": "shoulder, a ball"
+  },
+  "Elbow_L": {
+   "in": "Arm_L",
+   "at": [
+    1.12,
+    -0.12,
+    2.49
+   ],
+   "soft": 0.7,
+   "turn": {
+    "bend": [
+     0,
+     90
+    ]
+   },
+   "toward": "front",
+   "why": "elbow, folds one way; a sleeve of cloth, so a long soft bend"
+  },
+  "Hand_L": {
+   "turn": {
+    "up": [
+     -20,
+     20
+    ],
+    "front": [
+     -30,
+     30
+    ],
+    "twist": [
+     -60,
+     60
+    ]
+   },
+   "why": "wrist, inside the grey cuff"
+  },
+  "Leg_L": {
+   "at": [
+    0.385,
+    -0.08,
+    1.02
+   ],
+   "turn": {
+    "side": [
+     -45,
+     30
+    ],
+    "front": [
+     -12,
+     6
+    ],
+    "twist": [
+     -15,
+     15
+    ]
+   },
+   "why": "hip, a ball, under the coat"
+  },
+  "Boot_L": {
+   "turn": {
+    "bend": [
+     0,
+     45
+    ]
+   },
+   "toward": "back",
+   "why": "knee: the boot goes up to it, folds backwards only"
+  },
+  "Foot_L": {
+   "in": "Boot_L",
+   "at": [
+    0.385,
+    -0.05,
+    0.36
+   ],
+   "soft": 0.4,
+   "turn": {
+    "side": [
+     -20,
+     25
+    ]
+   },
+   "why": "ankle, where the leather folds"
+  }
+ },
+ "swap_sides": true,
+ "still": {
+  "Hair": "grows on the head",
+  "Eye_*": "lie flat on the face",
+  "Belt": "buckled round the waist",
+  "Book": "held tight by its two straps",
+  "Pouch": "sewn on the belt"
+ },
+ "through": {
+  "Leg_*>Torso": "the hip is inside the coat",
+  "Leg_*>Belt": "the hip is inside the belt",
+  "Boot_*>Leg_*": "the shin goes down inside the boot",
+  "Boot_*>Torso": "the coat is cloth, it gives way",
+  "Arm_*>Torso": "the shoulder is inside the coat",
+  "Hand_*>Arm_*": "the wrist goes inside the cuff",
+  "Cape>*": "cloth, it gives way",
+  "Head>Torso": "the neck goes down inside the collar",
+  "Arm_*>Cape": "cloth, it gives way"
+ },
+ "inside": {
+  "Hat": [
+   "Hair"
+  ],
+  "Cape_*": "the back of the coat and the belt, already finished"
+ },
+ "moves": {
+  "Cast": [
+   {
+    "Arm_L": {
+     "up": -68,
+     "front": 12
+    },
+    "Elbow_L": 8,
+    "Hand_L": {
+     "front": 20
+    },
+    "Chest": {
+     "up": -14
+    },
+    "Head": {
+     "up": -10
+    },
+    "Arm_R": {
+     "front": 45,
+     "up": -10
+    },
+    "Leg_L": {
+     "side": -14
+    },
+    "Leg_R": {
+     "side": 10
+    },
+    "Cape_*": {
+     "side": 9
+    },
+    "Hat_tip": {
+     "side": -12
+    }
+   }
+  ],
+  "Hat off": [
+   {
+    "Hat": 1.3,
+    "Arm_L": {
+     "front": -50
+    },
+    "Arm_R": {
+     "front": 50
+    },
+    "Head": {
+     "side": 6
+    }
+   }
+  ],
+  "Walk": [
+   {
+    "Leg_R": {
+     "side": -35
+    },
+    "Boot_R": 20,
+    "Leg_L": {
+     "side": 25
+    },
+    "Arm_R": {
+     "front": 55,
+     "up": -20
+    },
+    "Arm_L": {
+     "front": -55,
+     "up": -40
+    },
+    "Cape_*": {
+     "side": 10
+    },
+    "Hat_tip": {
+     "side": -15
+    }
+   },
+   {
+    "Leg_L": {
+     "side": -35
+    },
+    "Boot_L": 20,
+    "Leg_R": {
+     "side": 25
+    },
+    "Arm_R": {
+     "front": 55,
+     "up": 40
+    },
+    "Arm_L": {
+     "front": -55,
+     "up": 20
+    },
+    "Cape_*": {
+     "side": 6
+    },
+    "Hat_tip": {
+     "side": 10
+    }
+   }
+  ],
+  "Look": [
+   {
+    "Head": {
+     "up": 28
+    },
+    "Chest": {
+     "up": 20
+    }
+   },
+   {
+    "Head": {
+     "up": -28
+    },
+    "Chest": {
+     "up": -20
+    }
+   }
+  ]
+ }
+}

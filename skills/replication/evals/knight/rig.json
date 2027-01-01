@@ -1,0 +1,480 @@
+{
+ "what": "Toy knight",
+ "works": "A small man in plate armour, arms out. The hips carry the legs and the waist, the chest carries the arms, the neck and the cape, the head carries the helmet. The visor flips up on a hinge at the brow. Elbows fold forwards, knees fold backwards. The cape hangs from the shoulders and only cloth bends all along.",
+ "checked": "known: human joints; hinged visor of the bascinet (klappvisor), https://en.wikipedia.org/wiki/Bascinet",
+ "front": [
+  0,
+  -1,
+  0
+ ],
+ "on": {
+  "Head": "Torso",
+  "Helmet": "Head"
+ },
+ "joints": {
+  "Root": {
+   "turn": {
+    "up": [
+     -180,
+     180
+    ]
+   },
+   "slide": {
+    "up": [
+     -0.4,
+     1
+    ]
+   },
+   "why": "the whole body, to walk, jump or crouch"
+  },
+  "Hips": {
+   "in": "Torso",
+   "base": true,
+   "at": [
+    0,
+    -0.08,
+    1.25
+   ],
+   "turn": {
+    "side": [
+     -15,
+     20
+    ],
+    "front": [
+     -12,
+     12
+    ],
+    "up": [
+     -20,
+     20
+    ]
+   },
+   "why": "pelvis, carries the legs and the waist"
+  },
+  "Chest": {
+   "in": "Torso",
+   "on": "Hips",
+   "at": [
+    0,
+    -0.08,
+    1.62
+   ],
+   "soft": 0.3,
+   "turn": {
+    "side": [
+     -10,
+     18
+    ],
+    "front": [
+     -10,
+     10
+    ],
+    "up": [
+     -25,
+     25
+    ]
+   },
+   "why": "waist, under the breastplate"
+  },
+  "Head": {
+   "at": [
+    0,
+    0.05,
+    2.75
+   ],
+   "turn": {
+    "up": [
+     -19,
+     19
+    ],
+    "side": [
+     -12,
+     10
+    ],
+    "front": [
+     -6,
+     6
+    ]
+   },
+   "why": "neck; the helmet is as wide as the shoulders, the waist turns for the rest"
+  },
+  "Visor": {
+   "at": [
+    0,
+    -0.75,
+    5.15
+   ],
+   "turn": {
+    "side": [
+     -75,
+     0
+    ]
+   },
+   "plus": "closes",
+   "why": "flips up on a hinge at the brow (a klappvisor), so it stays outside the dome"
+  },
+  "Arm_R": {
+   "at": [
+    -0.82,
+    -0.1,
+    2.54
+   ],
+   "turn": {
+    "up": [
+     -25,
+     55
+    ],
+    "front": [
+     -28,
+     50
+    ],
+    "twist": [
+     -45,
+     45
+    ]
+   },
+   "why": "shoulder, a ball"
+  },
+  "Arm_L": {
+   "at": [
+    0.82,
+    -0.1,
+    2.54
+   ],
+   "turn": {
+    "up": [
+     -55,
+     25
+    ],
+    "front": [
+     -50,
+     28
+    ],
+    "twist": [
+     -45,
+     45
+    ]
+   },
+   "why": "shoulder, a ball"
+  },
+  "Elbow_R": {
+   "in": "Arm_R",
+   "at": [
+    -1.12,
+    -0.12,
+    2.53
+   ],
+   "soft": 0.5,
+   "turn": {
+    "bend": [
+     0,
+     80
+    ]
+   },
+   "toward": "front",
+   "why": "elbow, folds one way"
+  },
+  "Elbow_L": {
+   "in": "Arm_L",
+   "at": [
+    1.12,
+    -0.12,
+    2.53
+   ],
+   "soft": 0.5,
+   "turn": {
+    "bend": [
+     0,
+     80
+    ]
+   },
+   "toward": "front",
+   "why": "elbow, folds one way"
+  },
+  "Glove_R": {
+   "turn": {
+    "up": [
+     -20,
+     20
+    ],
+    "front": [
+     -35,
+     35
+    ],
+    "twist": [
+     -60,
+     60
+    ]
+   },
+   "why": "wrist"
+  },
+  "Glove_L": {
+   "turn": {
+    "up": [
+     -20,
+     20
+    ],
+    "front": [
+     -35,
+     35
+    ],
+    "twist": [
+     -60,
+     60
+    ]
+   },
+   "why": "wrist"
+  },
+  "Leg_R": {
+   "at": [
+    -0.38,
+    -0.1,
+    1.12
+   ],
+   "turn": {
+    "side": [
+     -55,
+     35
+    ],
+    "front": [
+     -15,
+     5
+    ],
+    "twist": [
+     -20,
+     20
+    ]
+   },
+   "why": "hip, a ball"
+  },
+  "Leg_L": {
+   "at": [
+    0.38,
+    -0.1,
+    1.12
+   ],
+   "turn": {
+    "side": [
+     -55,
+     35
+    ],
+    "front": [
+     -5,
+     15
+    ],
+    "twist": [
+     -20,
+     20
+    ]
+   },
+   "why": "hip, a ball"
+  },
+  "Knee_R": {
+   "in": "Leg_R",
+   "at": [
+    -0.38,
+    -0.12,
+    0.76
+   ],
+   "soft": 0.4,
+   "turn": {
+    "bend": [
+     0,
+     50
+    ]
+   },
+   "toward": "back",
+   "why": "knee, folds backwards only"
+  },
+  "Knee_L": {
+   "in": "Leg_L",
+   "at": [
+    0.38,
+    -0.12,
+    0.76
+   ],
+   "soft": 0.4,
+   "turn": {
+    "bend": [
+     0,
+     50
+    ]
+   },
+   "toward": "back",
+   "why": "knee, folds backwards only"
+  },
+  "Boot_R": {
+   "turn": {
+    "side": [
+     -25,
+     25
+    ]
+   },
+   "why": "ankle"
+  },
+  "Boot_L": {
+   "turn": {
+    "side": [
+     -25,
+     25
+    ]
+   },
+   "why": "ankle"
+  },
+  "Cape": {
+   "chain": 3,
+   "soft": 1,
+   "turn": {
+    "side": [
+     -4,
+     18
+    ],
+    "front": [
+     -8,
+     8
+    ]
+   },
+   "plus": "lifts behind",
+   "why": "cloth, hangs from the shoulders"
+  }
+ },
+ "still": {
+  "Helmet": "sits on the head",
+  "ChinGuard": "riveted to the helmet",
+  "Eye_*": "painted on the face",
+  "Belt": "buckled round the hips",
+  "Tasset_*": "plates hung from the belt",
+  "Rosette": "pinned on the chest"
+ },
+ "through": {
+  "Leg_*>Torso": "the hip is inside the skirt of the armour",
+  "Leg_*>Tasset_*": "the plate gives way",
+  "Leg_*>Belt": "the hip is inside the belt",
+  "Boot_*>Leg_*": "the shin goes down inside the boot",
+  "Arm_*>Torso": "the shoulder is inside the breastplate",
+  "Glove_*>Arm_*": "the sleeve goes inside the glove",
+  "Cape>*": "cloth, it gives way",
+  "Head>Torso": "the neck goes down inside the collar",
+  "Helmet>Torso": "the collar is inside the helmet, nobody sees it",
+  "Helmet>Arm_*": "the shoulder is under the edge of the helmet",
+  "ChinGuard>Torso": "the edge of the helmet rests on the shoulders and hides it, looked at from three sides",
+  "ChinGuard>Arm_*": "the round top of the shoulder goes under the edge of the helmet, looked at from three sides"
+ },
+ "moves": {
+  "Visor up": [
+   {
+    "Visor": -75,
+    "Head": {
+     "side": -8
+    },
+    "Chest": {
+     "up": 12
+    }
+   }
+  ],
+  "Walk": [
+   {
+    "Leg_R": {
+     "side": -40
+    },
+    "Knee_R": 30,
+    "Leg_L": {
+     "side": 28
+    },
+    "Arm_R": {
+     "front": 55,
+     "up": -20
+    },
+    "Arm_L": {
+     "front": -55,
+     "up": -40
+    },
+    "Cape_*": {
+     "side": 10
+    }
+   },
+   {
+    "Leg_L": {
+     "side": -40
+    },
+    "Knee_L": 30,
+    "Leg_R": {
+     "side": 28
+    },
+    "Arm_R": {
+     "front": 55,
+     "up": 40
+    },
+    "Arm_L": {
+     "front": -55,
+     "up": 20
+    },
+    "Cape_*": {
+     "side": 6
+    }
+   }
+  ],
+  "Look": [
+   {
+    "Head": {
+     "up": 19
+    },
+    "Chest": {
+     "up": 25
+    },
+    "Arm_R": {
+     "front": 10
+    },
+    "Arm_L": {
+     "front": -10
+    }
+   },
+   {
+    "Head": {
+     "up": -10
+    },
+    "Chest": {
+     "up": -25
+    },
+    "Arm_R": {
+     "front": 14
+    },
+    "Arm_L": {
+     "front": -14
+    }
+   }
+  ],
+  "Bow": [
+   {
+    "Hips": {
+     "side": 12
+    },
+    "Chest": {
+     "side": 18
+    },
+    "Head": {
+     "side": 10
+    },
+    "Arm_R": {
+     "front": 40
+    },
+    "Arm_L": {
+     "front": -40
+    },
+    "Leg_R": {
+     "side": -12
+    },
+    "Leg_L": {
+     "side": -12
+    }
+   }
+  ]
+ },
+ "swap_sides": true,
+ "inside": {
+  "Visor": [
+   "Head"
+  ],
+  "Cape_*": "the back plate and the belt, already finished"
+ }
+}
